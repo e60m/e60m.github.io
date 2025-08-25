@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VorteX Scripts v4.0 Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #f7fafc;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 50px 40px;
+            margin: -20mm -20mm 40px -20mm;
+            background: linear-gradient(135deg, #B8860B 0%, #DAA520 30%, #FFD700 70%, #FFA500 100%);
+            border-radius: 0 0 20px 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(218, 165, 32, 0.3);
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://media.discordapp.net/attachments/1156862105031548960/1259939281367994378/logo.png?ex=68ad5425&is=68ac02a5&hm=37e9b2cfcd0e6f7ea96ca225fd3b8a63aa8d347ed882b629b62e5bf7ba0af1e9&=&format=webp&quality=lossless') center center no-repeat;
+            background-size: 120px 120px;
+            opacity: 0.1;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .logo-container {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 20px;
+        }
+        
+        .logo-container img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            background: linear-gradient(45deg, #8B4513, #2F1B14);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header .version {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #8B4513;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #654321;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #B8860B;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #DAA520;
+            position: relative;
+        }
+        
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #FFD700;
+        }
+        
+        .section h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #8B4513;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+        
+        .section h4 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #654321;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+        
+        .intro-text {
+            background: linear-gradient(135deg, #FFF8DC, #FFFACD);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #DAA520;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(218, 165, 32, 0.1);
+        }
+        
+        .beginner-note {
+            background: linear-gradient(135deg, #FFF8E7, #FFFAF0);
+            border: 2px solid #DAA520;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .beginner-note::before {
+            content: "💡 For Beginners";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #FFD700;
+            color: #654321;
+            padding: 4px 15px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .step-guide {
+            background: linear-gradient(135deg, #FFFEF7, #FFFBF0);
+            border: 1px solid #E6B800;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 4px 10px rgba(230, 184, 0, 0.1);
+        }
+        
+        .step-guide h4 {
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+        }
+        
+        .step-list li {
+            counter-increment: step-counter;
+            padding: 15px 0 15px 50px;
+            position: relative;
+            border-bottom: 1px solid #F0E68C;
+            font-size: 1.05rem;
+        }
+        
+        .step-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .step-list li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 15px;
+            background: linear-gradient(135deg, #DAA520, #B8860B);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(184, 134, 11, 0.3);
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .feature-list li {
+            padding: 10px 0 10px 35px;
+            position: relative;
+            font-size: 1.05rem;
+        }
+        
+        .feature-list li:before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #DAA520;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .code-block {
+            background: linear-gradient(135deg, #2d3748, #1a202c);
+            border: 1px solid #DAA520;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            color: #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        
+        .code-block .comment {
+            color: #68d391;
+        }
+        
+        .code-block .keyword {
+            color: #fbb6ce;
+        }
+        
+        .code-block .string {
+            color: #f6e05e;
+        }
+        
+        .usage-example {
+            background: linear-gradient(135deg, #F0F8FF, #E6F3FF);
+            border-left: 4px solid #4A90E2;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .usage-example h5 {
+            color: #2c5aa0;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #E6F7FF, #F0FAFF);
+            border-left: 4px solid #1890FF;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px rgba(24, 144, 255, 0.1);
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7E6, #FFFBF0);
+            border-left: 4px solid #FA8C16;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px rgba(250, 140, 22, 0.1);
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(218, 165, 32, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .table th,
+        .table td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #F0E68C;
+        }
+        
+        .table th {
+            background: linear-gradient(135deg, #DAA520, #B8860B);
+            font-weight: 600;
+            color: white;
+            font-size: 1.05rem;
+        }
+        
+        .table tbody tr:hover {
+            background: #FFFAF0;
+        }
+        
+        .footer {
+            margin-top: 60px;
+            padding: 30px;
+            background: linear-gradient(135deg, #B8860B, #DAA520);
+            color: white;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(218, 165, 32, 0.3);
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .footer strong {
+            color: #FFF8DC;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 15mm;
+                font-size: 12pt;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+            
+            .code-block {
+                page-break-inside: avoid;
+            }
+            
+            .header {
+                margin: -15mm -15mm 30mm -15mm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-container">
+            <img src="https://media.discordapp.net/attachments/1156862105031548960/1259939281367994378/logo.png?ex=68ad5425&is=68ac02a5&hm=37e9b2cfcd0e6f7ea96ca225fd3b8a63aa8d347ed882b629b62e5bf7ba0af1e9&=&format=webp&quality=lossless" alt="VorteX Logo">
+        </div>
+        <h1>VorteX Scripts</h1>
+        <div class="version">Version 4.0</div>
+        <p>Professional FiveM Script Documentation</p>
+    </div>
+
+    <div class="intro-text">
+        <strong>Welcome to VorteX Scripts v4.0!</strong> This documentation is designed to help both beginner and experienced developers understand and implement our comprehensive FiveM script bundle. Each section includes step-by-step examples and practical usage scenarios.
+    </div>
+
+    <div class="section">
+        <h2>📖 What You'll Learn</h2>
+        <p>This documentation covers four powerful scripts that work together to enhance your FiveM server:</p>
+        <ul class="feature-list">
+            <li><strong>Enhanced Bank System</strong> - Complete banking solution with security features</li>
+            <li><strong>Advanced Inventory System</strong> - Wearable items, drag-and-drop, quality system</li>
+            <li><strong>Interaction System</strong> - Easy-to-use interaction points for players</li>
+            <li><strong>Item Management Tools</strong> - Conversion and administration utilities</li>
+        </ul>
+        
+        <div class="beginner-note">
+            <p><strong>New to FiveM scripting?</strong> Don't worry! Each section includes detailed explanations and real-world examples. We'll show you exactly how to use each function and what each parameter does.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🏦 Enhanced Bank System (AB_Bank)</h2>
+        
+        <p>The VorteX Bank System provides a complete banking solution for your FiveM server with advanced security features and user-friendly interfaces.</p>
+        
+        <h3>Key Features</h3>
+        <ul class="feature-list">
+            <li>Secure account creation with validation</li>
+            <li>ATM system with subscription model</li>
+            <li>Inter-account money transfers</li>
+            <li>Account management (freeze/unfreeze)</li>
+            <li>Transaction logging and security monitoring</li>
+            <li>Rate limiting to prevent abuse</li>
+            <li>Email and SMS notifications</li>
+        </ul>
+
+        <h3>How to Use in Your Scripts</h3>
+        
+        <div class="step-guide">
+            <h4>Getting Player's Bank Balance</h4>
+            <ol class="step-list">
+                <li>Use the export function in any server-side script</li>
+                <li>The function returns the player's current bank balance</li>
+                <li>Perfect for checking if player has enough money for purchases</li>
+            </ol>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Example: Check if player has enough money to buy a car</span>
+<span class="keyword">local</span> bankMoney = exports[<span class="string">'AB_Bank'</span>]:GetBankNumber()
+<span class="keyword">local</span> carPrice = 50000
+
+<span class="keyword">if</span> bankMoney >= carPrice <span class="keyword">then</span>
+    <span class="comment">-- Player has enough money</span>
+    print(<span class="string">"Player can afford the car!"</span>)
+<span class="keyword">else</span>
+    <span class="comment">-- Not enough money</span>
+    print(<span class="string">"Insufficient funds"</span>)
+<span class="keyword">end</span></pre>
+        </div>
+
+        <div class="usage-example">
+            <h5>Real-World Example: Car Dealership</h5>
+            <p>When a player wants to buy a vehicle, you can check their bank balance and complete the purchase:</p>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="comment">-- In your car dealership script</span>
+RegisterNetEvent(<span class="string">'cardealer:buyVehicle'</span>)
+AddEventHandler(<span class="string">'cardealer:buyVehicle'</span>, <span class="keyword">function</span>(vehicleModel, price)
+    <span class="keyword">local</span> src = source
+    <span class="keyword">local</span> bankBalance = exports[<span class="string">'AB_Bank'</span>]:GetBankNumber()
+    
+    <span class="keyword">if</span> bankBalance >= price <span class="keyword">then</span>
+        <span class="comment">-- Remove money from bank account</span>
+        TriggerServerEvent(<span class="string">'AB_Bank:removemoney'</span>, playerSerial, price)
+        <span class="comment">-- Give player the vehicle</span>
+        <span class="comment">-- Your vehicle spawning code here</span>
+    <span class="keyword">else</span>
+        TriggerClientEvent(<span class="string">'chat:addMessage'</span>, src, {
+            color = {255, 0, 0},
+            multiline = <span class="keyword">true</span>,
+            args = {<span class="string">"Bank"</span>, <span class="string">"Insufficient funds!"</span>}
+        })
+    <span class="keyword">end</span>
+<span class="keyword">end</span>)</pre>
+        </div>
+
+        <h3>Available Functions</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                    <th>Example Use Case</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GetBankNumber()</td>
+                    <td>Get player's bank balance</td>
+                    <td>Shop purchases, salary checks</td>
+                </tr>
+                <tr>
+                    <td>GetBankNumberPhone()</td>
+                    <td>Get balance for phone apps</td>
+                    <td>Mobile banking integration</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Important Events You Can Use</h3>
+
+        <div class="step-guide">
+            <h4>Opening Bank UI for Players</h4>
+            <ol class="step-list">
+                <li>Trigger this event to open the bank interface</li>
+                <li>Player will see options to create accounts, transfer money, etc.</li>
+                <li>Use this in bank locations or ATM interactions</li>
+            </ol>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Open bank UI for a player</span>
+TriggerClientEvent(<span class="string">'AB_Bank:OpenUI'</span>, source)</pre>
+        </div>
+
+        <div class="step-guide">
+            <h4>Money Operations</h4>
+            <ol class="step-list">
+                <li>Add money: Use when giving salary, rewards, etc.</li>
+                <li>Remove money: Use for purchases, fees, fines</li>
+                <li>Transfer: Use for player-to-player transactions</li>
+            </ol>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Add money to player's account</span>
+TriggerServerEvent(<span class="string">'AB_Bank:addmoney'</span>, accountSerial, amount)
+
+<span class="comment">-- Remove money (for purchases)</span>
+TriggerServerEvent(<span class="string">'AB_Bank:removemoney'</span>, accountSerial, amount)
+
+<span class="comment">-- Transfer between accounts</span>
+TriggerServerEvent(<span class="string">'AB_Bank:Transfir'</span>, fromSerial, amount)</pre>
+        </div>
+
+        <h3>Admin Tools</h3>
+        <div class="info-box">
+            <strong>For Server Administrators:</strong> These commands help you manage player accounts and monitor suspicious activities.
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>What It Does</th>
+                    <th>When to Use</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>/bankadmin freeze [serial]</td>
+                    <td>Freezes a player's bank account</td>
+                    <td>Suspected cheating or violations</td>
+                </tr>
+                <tr>
+                    <td>/bankadmin unfreeze [serial]</td>
+                    <td>Unfreezes a bank account</td>
+                    <td>After investigation is complete</td>
+                </tr>
+                <tr>
+                    <td>/bankadmin logs [identifier]</td>
+                    <td>Shows security logs for a player</td>
+                    <td>Investigating suspicious transactions</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>🎯 Interaction System (Inside-Interaction)</h2>
+        
+        <p>The VorteX Interaction System makes it easy to create interactive points in your world. Players can walk up to locations and see available actions.</p>
+
+        <h3>What This System Does</h3>
+        <ul class="feature-list">
+            <li>Creates interactive points at any coordinate</li>
+            <li>Attaches interactions to objects/entities</li>
+            <li>Shows scrollable menus when multiple actions available</li>
+            <li>Checks if player can actually see the interaction point</li>
+            <li>Includes progress bars for actions</li>
+        </ul>
+
+        <h3>Basic Usage - Step by Step</h3>
+
+        <div class="step-guide">
+            <h4>Creating Your First Interaction</h4>
+            <ol class="step-list">
+                <li>Choose the coordinates where you want the interaction</li>
+                <li>Define what happens when player uses it</li>
+                <li>Set the distance players need to be within</li>
+                <li>Add the interaction using our export function</li>
+            </ol>
+        </div>
+
+        <div class="usage-example">
+            <h5>Example: ATM Machine</h5>
+            <p>Let's create an ATM that players can use to access their bank accounts:</p>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Step 1: Define the ATM location</span>
+<span class="keyword">local</span> atmLocation = vector3(147.04, -1035.77, 29.34)
+
+<span class="comment">-- Step 2: Create the interaction</span>
+exports[<span class="string">"inside-interaction"</span>]:AddInteractionCoords(atmLocation, {
+    distance = 2.0, <span class="comment">-- Player must be within 2 meters</span>
+    {
+        name = <span class="string">"use_atm"</span>, <span class="comment">-- Unique identifier</span>
+        action = <span class="keyword">function</span>()
+            <span class="comment">-- What happens when player presses the key</span>
+            TriggerEvent(<span class="string">'AB_Bank:atmopen'</span>, <span class="string">'ATM'</span>)
+        <span class="keyword">end</span>,
+        label = <span class="string">"Use ATM"</span>, <span class="comment">-- Text shown to player</span>
+        icon = <span class="string">"fa-solid fa-credit-card"</span> <span class="comment">-- Optional icon</span>
+    }
+})</pre>
+        </div>
+
+        <div class="beginner-note">
+            <p><strong>Understanding the Parameters:</strong></p>
+            <ul style="list-style-type: disc; margin-left: 20px;">
+                <li><strong>distance:</strong> How close the player needs to be (in meters)</li>
+                <li><strong>name:</strong> A unique ID for this interaction (use descriptive names)</li>
+                <li><strong>action:</strong> The code that runs when player activates it</li>
+                <li><strong>label:</strong> The text players see on screen</li>
+                <li><strong>icon:</strong> FontAwesome icon (optional, makes it look better)</li>
+            </ul>
+        </div>
+
+        <h3>Multiple Interactions at One Location</h3>
+        
+        <div class="usage-example">
+            <h5>Example: Police Station Front Desk</h5>
+            <p>Sometimes you want multiple options at one location. Here's how:</p>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="keyword">local</span> policeDesk = vector3(441.17, -975.49, 30.69)
+
+exports[<span class="string">"inside-interaction"</span>]:AddInteractionCoords(policeDesk, {
+    distance = 1.5,
+    {
+        name = <span class="string">"get_badge"</span>,
+        action = <span class="keyword">function</span>()
+            <span class="comment">-- Give player their police badge</span>
+            TriggerServerEvent(<span class="string">'police:getBadge'</span>)
+        <span class="keyword">end</span>,
+        label = <span class="string">"Get Badge"</span>,
+        icon = <span class="string">"fa-solid fa-id-badge"</span>
+    },
+    {
+        name = <span class="string">"duty_toggle"</span>,
+        action = <span class="keyword">function</span>()
+            <span class="comment">-- Toggle on/off duty</span>
+            TriggerServerEvent(<span class="string">'police:toggleDuty'</span>)
+        <span class="keyword">end</span>,
+        label = <span class="string">"Toggle Duty"</span>,
+        icon = <span class="string">"fa-solid fa-clock"</span>
+    }
+})</pre>
+        </div>
+
+        <div class="info-box">
+            <strong>Pro Tip:</strong> When you have multiple interactions, players can scroll through them using mouse wheel or arrow keys. The system automatically handles this for you!
+        </div>
+
+        <h3>All Available Functions</h3>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Function</th>
+                    <th>Best Used For</th>
+                    <th>Difficulty Level</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>AddInteractionCoords()</td>
+                    <td>Fixed locations (ATMs, shops, etc.)</td>
+                    <td>Beginner</td>
+                </tr>
+                <tr>
+                    <td>AddInteractionEntity()</td>
+                    <td>Specific objects or NPCs</td>
+                    <td>Intermediate</td>
+                </tr>
+                <tr>
+                    <td>RemoveInteraction()</td>
+                    <td>Temporarily disable interactions</td>
+                    <td>Beginner</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Common Use Cases</h3>
+        
+        <div class="step-guide">
+            <h4>Job Centers</h4>
+            <ol class="step-list">
+                <li>Place interaction at job center location</li>
+                <li>When activated, show job selection menu</li>
+                <li>Process job change through your job system</li>
+            </ol>
+        </div>
+
+        <div class="step-guide">
+            <h4>Vehicle Garages</h4>
+            <ol class="step-list">
+                <li>Create interaction near garage entrance</li>
+                <li>Show player's owned vehicles</li>
+                <li>Spawn selected vehicle when chosen</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎒 Advanced Inventory System (LS-Inventory)</h2>
+        
+        <p>The VorteX Inventory System goes beyond basic item storage. It includes wearable items, quality systems, drag-and-drop interfaces, and much more.</p>
+
+        <h3>What Makes This Special</h3>
+        <ul class="feature-list">
+            <li>Drag and drop items between inventories</li>
+            <li>Wearable items that give bonuses (backpacks, armor)</li>
+            <li>Item quality and rarity systems</li>
+            <li>Multiple inventory types (player, vehicle, stash, shop)</li>
+            <li>Item decay over time</li>
+            <li>Visual feedback with sounds and animations</li>
+        </ul>
+
+        <h3>Basic Item Operations</h3>
+
+        <div class="step-guide">
+            <h4>Adding Items to Player Inventory</h4>
+            <ol class="step-list">
+                <li>Use AddItem export function</li>
+                <li>Specify player source, item name, and amount</li>
+                <li>Optionally add custom information or appearance</li>
+            </ol>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Basic example: Give player some money</span>
+exports[<span class="string">"ls-inventory"</span>]:AddItem(source, <span class="string">"money"</span>, 1000)
+
+<span class="comment">-- Advanced example: Give custom item with quality</span>
+exports[<span class="string">"ls-inventory"</span>]:AddItem(
+    source,           <span class="comment">-- Player ID</span>
+    <span class="string">"weapon_pistol"</span>,   <span class="comment">-- Item name</span>
+    1,                <span class="comment">-- Amount</span>
+    <span class="keyword">nil</span>,              <span class="comment">-- Slot (auto-find if nil)</span>
+    {quality = 95},   <span class="comment">-- Item info (quality, serial, etc.)</span>
+    <span class="string">"Police Pistol"</span>,  <span class="comment">-- Custom label</span>
+    <span class="string">"linear-gradient(226deg, rgba(255, 215, 0, 0) 0%, #FFD700 100%)"</span> <span class="comment">-- Gold color</span>
+)</pre>
+        </div>
+
+        <div class="usage-example">
+            <h5>Real-World Example: Reward System</h5>
+            <p>When a player completes a mission, give them rewards with custom appearance:</p>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Mission completion reward</span>
+RegisterNetEvent(<span class="string">'mission:complete'</span>)
+AddEventHandler(<span class="string">'mission:complete'</span>, <span class="keyword">function</span>(missionId)
+    <span class="keyword">local</span> src = source
+    
+    <span class="comment">-- Give money reward</span>
+    exports[<span class="string">"ls-inventory"</span>]:AddItem(src, <span class="string">"money"</span>, 5000)
+    
+    <span class="comment">-- Give special item with custom properties</span>
+    exports[<span class="string">"ls-inventory"</span>]:AddItem(
+        src,
+        <span class="string">"mission_certificate"</span>,
+        1,
+        <span class="keyword">nil</span>,
+        {
+            quality = 100,
+            rarity = 3,
+            description = <span class="string">"Completed Mission: "</span> .. missionId
+        },
+        <span class="string">"Mission Certificate"</span>,
+        <span class="string">"linear-gradient(226deg, rgba(255, 215, 0, 0) 0%, #FFD700 100%)"</span>
+    )
+<span class="keyword">end</span>)</pre>
+        </div>
+
+        <h3>Checking Player Items</h3>
+
+        <div class="step-guide">
+            <h4>Verify Player Has Required Items</h4>
+            <ol class="step-list">
+                <li>Use HasItem function before allowing actions</li>
+                <li>Specify item name and required amount</li>
+                <li>Returns true/false - easy to use in conditions</li>
+            </ol>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Check if player has enough money for purchase</span>
+<span class="keyword">local</span> hasEnoughMoney = exports[<span class="string">"ls-inventory"</span>]:HasItem(source, <span class="string">"money"</span>, 1000)
+
+<span class="keyword">if</span> hasEnoughMoney <span class="keyword">then</span>
+    <span class="comment">-- Player has at least $1000</span>
+    exports[<span class="string">"ls-inventory"</span>]:RemoveItem(source, <span class="string">"money"</span>, 1000)
+    <span class="comment">-- Give them the item they're buying</span>
+    exports[<span class="string">"ls-inventory"</span>]:AddItem(source, <span class="string">"phone"</span>, 1)
+<span class="keyword">else</span>
+    <span class="comment">-- Not enough money</span>
+    TriggerClientEvent(<span class="string">'chat:addMessage'</span>, source, {
+        args = {<span class="string">"Shop"</span>, <span class="string">"You don't have enough money!"</span>}
+    })
+<span class="keyword">end</span></pre>
+        </div>
+
+        <h3>Wearable Items System</h3>
+        
+        <div class="info-box">
+            <strong>Special Feature:</strong> Some items can be worn by players to give bonuses. Backpacks increase carrying capacity, armor provides protection.
+        </div>
+
+        <h4>Supported Wearable Items</h4>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Item Type</th>
+                    <th>Item Names</th>
+                    <th>What They Do</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Backpacks</td>
+                    <td>backpack_small, backpack_medium, backpack_large</td>
+                    <td>Increase inventory slots and weight capacity</td>
+                </tr>
+                <tr>
+                    <td>Armor</td>
+                    <td>vest_light, vest_heavy, vest_tactical</td>
+                    <td>Provide damage protection</td>
+                </tr>
+                <tr>
+                    <td>Accessories</td>
+                    <td>watch_gold, watch_silver, smartwatch</td>
+                    <td>Visual appearance and roleplay</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Example: Give player a backpack that increases their capacity</span>
+exports[<span class="string">"ls-inventory"</span>]:AddItem(
+    source,
+    <span class="string">"backpack_large"</span>,
+    1,
+    <span class="keyword">nil</span>,
+    {
+        quality = 100,
+        serial = <span class="string">"BP_"</span> .. os.time() .. <span class="string">"_"</span> .. math.random(1000, 9999)
+    },
+    <span class="string">"Large Hiking Backpack"</span>
+)</pre>
+        </div>
+
+        <h3>Custom Inventory Types</h3>
+
+        <div class="step-guide">
+            <h4>Opening Custom Inventories</h4>
+            <ol class="step-list">
+                <li>Define inventory properties (size, weight limit, type)</li>
+                <li>Use OpenCustomInventory event</li>
+                <li>Player sees both their inventory and the custom one</li>
+                <li>They can drag items between them</li>
+            </ol>
+        </div>
+
+        <div class="usage-example">
+            <h5>Example: Shop System</h5>
+            <p>Create a gun shop where players can buy weapons:</p>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Gun shop inventory</span>
+RegisterNetEvent(<span class="string">'gunshop:open'</span>)
+AddEventHandler(<span class="string">'gunshop:open'</span>, <span class="keyword">function</span>()
+    <span class="keyword">local</span> src = source
+    
+    <span class="comment">-- Define shop items</span>
+    <span class="keyword">local</span> shopItems = {
+        [1] = {
+            name = <span class="string">"weapon_pistol"</span>,
+            amount = 1,
+            price = 1500,
+            info = {quality = 100}
+        },
+        [2] = {
+            name = <span class="string">"weapon_smg"</span>,
+            amount = 1,
+            price = 3500,
+            info = {quality = 100}
+        }
+    }
+    
+    <span class="comment">-- Open the shop</span>
+    TriggerClientEvent(<span class="string">"inventory:server:OpenCustomInventory"</span>, 
+        src,
+        <span class="string">"gunshop_1"</span>,      <span class="comment">-- Unique shop ID</span>
+        <span class="string">"Gun Shop"</span>,       <span class="comment">-- Display name</span>
+        10,               <span class="comment">-- Number of slots</span>
+        5000,             <span class="comment">-- Weight limit</span>
+        <span class="string">"shop"</span>,           <span class="comment">-- Inventory type</span>
+        shopItems         <span class="comment">-- Items for sale</span>
+    )
+<span class="keyword">end</span>)</pre>
+        </div>
+
+        <h3>Essential Functions Reference</h3>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Function</th>
+                    <th>Parameters</th>
+                    <th>What It Does</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>AddItem</td>
+                    <td>source, item, amount, slot, info, label, color</td>
+                    <td>Adds item to player inventory</td>
+                </tr>
+                <tr>
+                    <td>RemoveItem</td>
+                    <td>source, item, amount, slot</td>
+                    <td>Removes item from player inventory</td>
+                </tr>
+                <tr>
+                    <td>HasItem</td>
+                    <td>source, item, amount</td>
+                    <td>Checks if player has specific item</td>
+                </tr>
+                <tr>
+                    <td>GetItemByName</td>
+                    <td>source, itemName</td>
+                    <td>Gets specific item data from player</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="beginner-note">
+            <p><strong>Parameter Explanation:</strong></p>
+            <ul style="list-style-type: disc; margin-left: 20px;">
+                <li><strong>source:</strong> The player's server ID</li>
+                <li><strong>item:</strong> The name of the item (must match your items config)</li>
+                <li><strong>amount:</strong> How many of the item</li>
+                <li><strong>slot:</strong> Specific inventory slot (use nil for auto-placement)</li>
+                <li><strong>info:</strong> Custom data like quality, serial numbers, etc.</li>
+                <li><strong>label:</strong> Custom display name for the item</li>
+                <li><strong>color:</strong> CSS gradient for item appearance</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔧 Item Conversion & Management</h2>
+        
+        <p>VorteX Scripts includes powerful tools for managing and converting items between different inventory systems.</p>
+
+        <h3>Available Commands</h3>
+
+        <div class="warning-box">
+            <strong>Important:</strong> These commands are for server console only and should be used carefully, preferably on test servers first.
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>Purpose</th>
+                    <th>Usage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>/convertitems</td>
+                    <td>Convert item configurations between frameworks</td>
+                    <td>Console only</td>
+                </tr>
+                <tr>
+                    <td>/transferitems [framework]</td>
+                    <td>Transfer existing inventories to VorteX system</td>
+                    <td>Console: /transferitems QB</td>
+                </tr>
+                <tr>
+                    <td>/giveitem [id] [item] [amount]</td>
+                    <td>Give items to players (Admin)</td>
+                    <td>In-game: /giveitem 1 phone 1</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="step-guide">
+            <h4>Converting from Other Inventory Systems</h4>
+            <ol class="step-list">
+                <li>Stop your current inventory resource</li>
+                <li>Backup your database</li>
+                <li>Run: transferitems QB (or ESX)</li>
+                <li>Start VorteX inventory system</li>
+                <li>Test with a few players first</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🚀 Integration Examples</h2>
+        
+        <p>Here are complete examples showing how to integrate VorteX scripts into your existing resources.</p>
+
+        <h3>Complete Job System Integration</h3>
+
+        <div class="usage-example">
+            <h5>Example: Pizza Delivery Job</h5>
+            <p>This example shows how to use all VorteX systems together:</p>
+        </div>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Pizza job resource integration</span>
+
+<span class="comment">-- 1. Create interaction at pizza shop</span>
+<span class="keyword">local</span> pizzaShop = vector3(-1037.87, -1397.76, 5.55)
+
+exports[<span class="string">"inside-interaction"</span>]:AddInteractionCoords(pizzaShop, {
+    distance = 2.0,
+    {
+        name = <span class="string">"pizza_job"</span>,
+        action = <span class="keyword">function</span>()
+            <span class="comment">-- Check if player has delivery bag</span>
+            <span class="keyword">local</span> hasBag = exports[<span class="string">"ls-inventory"</span>]:HasItem(source, <span class="string">"delivery_bag"</span>, 1)
+            
+            <span class="keyword">if</span> <span class="keyword">not</span> hasBag <span class="keyword">then</span>
+                <span class="comment">-- Give them delivery equipment</span>
+                exports[<span class="string">"ls-inventory"</span>]:AddItem(source, <span class="string">"delivery_bag"</span>, 1)
+                exports[<span class="string">"ls-inventory"</span>]:AddItem(source, <span class="string">"pizza"</span>, 5)
+            <span class="keyword">end</span>
+            
+            <span class="comment">-- Start job</span>
+            TriggerClientEvent(<span class="string">'pizza:startJob'</span>, source)
+        <span class="keyword">end</span>,
+        label = <span class="string">"Start Pizza Delivery"</span>,
+        icon = <span class="string">"fa-solid fa-pizza-slice"</span>
+    }
+})
+
+<span class="comment">-- 2. Handle delivery completion</span>
+RegisterNetEvent(<span class="string">'pizza:deliveryComplete'</span>)
+AddEventHandler(<span class="string">'pizza:deliveryComplete'</span>, <span class="keyword">function</span>()
+    <span class="keyword">local</span> src = source
+    
+    <span class="comment">-- Check if player still has pizza</span>
+    <span class="keyword">local</span> hasPizza = exports[<span class="string">"ls-inventory"</span>]:HasItem(src, <span class="string">"pizza"</span>, 1)
+    
+    <span class="keyword">if</span> hasPizza <span class="keyword">then</span>
+        <span class="comment">-- Remove delivered pizza</span>
+        exports[<span class="string">"ls-inventory"</span>]:RemoveItem(src, <span class="string">"pizza"</span>, 1)
+        
+        <span class="comment">-- Pay the player through bank system</span>
+        <span class="keyword">local</span> payment = 150
+        TriggerServerEvent(<span class="string">'AB_Bank:addmoney'</span>, playerSerial, payment)
+        
+        <span class="comment">-- Give experience item</span>
+        exports[<span class="string">"ls-inventory"</span>]:AddItem(
+            src,
+            <span class="string">"work_experience"</span>,
+            1,
+            <span class="keyword">nil</span>,
+            {quality = 100, job = <span class="string">"pizza_delivery"</span>}
+        )
+    <span class="keyword">end</span>
+<span class="keyword">end</span>)</pre>
+        </div>
+
+        <h3>Vehicle System Integration</h3>
+
+        <div class="code-block">
+            <pre><span class="comment">-- Car dealership with VorteX integration</span>
+RegisterNetEvent(<span class="string">'cardealer:purchaseVehicle'</span>)
+AddEventHandler(<span class="string">'cardealer:purchaseVehicle'</span>, <span class="keyword">function</span>(vehicleModel, price)
+    <span class="keyword">local</span> src = source
+    
+    <span class="comment">-- Check bank balance</span>
+    <span class="keyword">local</span> bankMoney = exports[<span class="string">'AB_Bank'</span>]:GetBankNumber()
+    
+    <span class="keyword">if</span> bankMoney >= price <span class="keyword">then</span>
+        <span class="comment">-- Remove money from bank</span>
+        TriggerServerEvent(<span class="string">'AB_Bank:removemoney'</span>, playerSerial, price)
+        
+        <span class="comment">-- Give car key to player</span>
+        exports[<span class="string">"ls-inventory"</span>]:AddItem(
+            src,
+            <span class="string">"carkey"</span>,
+            1,
+            <span class="keyword">nil</span>,
+            {
+                vehicle = vehicleModel,
+                plate = GenerateRandomPlate(),
+                quality = 100
+            },
+            vehicleModel .. <span class="string">" Key"</span>,
+            <span class="string">"linear-gradient(226deg, rgba(255, 215, 0, 0) 0%, #FFD700 100%)"</span>
+        )
+        
+        <span class="comment">-- Spawn the vehicle</span>
+        <span class="comment">-- Your vehicle spawning code here</span>
+        
+    <span class="keyword">else</span>
+        TriggerClientEvent(<span class="string">'chat:addMessage'</span>, src, {
+            args = {<span class="string">"Dealership"</span>, <span class="string">"Insufficient funds!"</span>}
+        })
+    <span class="keyword">end</span>
+<span class="keyword">end</span>)</pre>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>⚙️ Setup & Configuration</h2>
+
+        <h3>Database Requirements</h3>
+        <div class="warning-box">
+            <strong>Important:</strong> Make sure to create these database tables before starting the scripts.
+        </div>
+
+        <ul class="feature-list">
+            <li><strong>ab_bank</strong> - Stores all bank account data</li>
+            <li><strong>ls_inventory</strong> - Stores player inventories</li>
+            <li><strong>bank_security_logs</strong> - Security and transaction logs</li>
+            <li><strong>player_wearables</strong> - Data for equipped wearable items</li>
+        </ul>
+
+        <h3>Required Dependencies</h3>
+        <ul class="feature-list">
+            <li>ls-core framework</li>
+            <li>MySQL database</li>
+            <li>ESX or QB Core (supported via ls-core)</li>
+            <li>lb-phone (optional, for banking notifications)</li>
+        </ul>
+
+        <h3>Performance Features</h3>
+        <div class="info-box">
+            <strong>Built for Performance:</strong> VorteX scripts include several optimization features to keep your server running smoothly.
+        </div>
+
+        <ul class="feature-list">
+            <li>Rate limiting prevents spam and abuse</li>
+            <li>Automatic cleanup of old data</li>
+            <li>Efficient database queries</li>
+            <li>Client-side caching reduces server load</li>
+            <li>Optimized interaction detection</li>
+        </ul>
+
+        <h3>Security Features</h3>
+        <ul class="feature-list">
+            <li>Transaction validation and limits</li>
+            <li>Suspicious activity detection</li>
+            <li>Account ownership verification</li>
+            <li>Rate limiting on all operations</li>
+            <li>Comprehensive logging system</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>❓ Frequently Asked Questions</h2>
+
+        <h3>For Beginners</h3>
+        
+        <div class="step-guide">
+            <h4>Q: How do I know if a player has enough money?</h4>
+            <p><strong>A:</strong> Use the bank export or inventory HasItem function:</p>
+            <div class="code-block">
+                <pre><span class="comment">-- Check bank balance</span>
+<span class="keyword">local</span> bankMoney = exports[<span class="string">'AB_Bank'</span>]:GetBankNumber()
+
+<span class="comment">-- Or check cash in inventory</span>
+<span class="keyword">local</span> hasCash = exports[<span class="string">"ls-inventory"</span>]:HasItem(source, <span class="string">"money"</span>, 1000)</pre>
+            </div>
+        </div>
+
+        <div class="step-guide">
+            <h4>Q: How do I create a shop or vendor?</h4>
+            <p><strong>A:</strong> Combine interaction system with custom inventory:</p>
+            <ol class="step-list">
+                <li>Create interaction point at shop location</li>
+                <li>Define shop items with prices</li>
+                <li>Use OpenCustomInventory to show shop</li>
+                <li>Handle purchase logic in your script</li>
+            </ol>
+        </div>
+
+        <div class="step-guide">
+            <h4>Q: Can players lose items when they disconnect?</h4>
+            <p><strong>A:</strong> No, the inventory system automatically saves when players disconnect. Items are preserved.</p>
+        </div>
+
+        <h3>For Advanced Users</h3>
+
+        <div class="step-guide">
+            <h4>Q: How do I create custom wearable items?</h4>
+            <p><strong>A:</strong> Add your item to the wearable detection system and define its bonuses in the functions.lua file.</p>
+        </div>
+
+        <div class="step-guide">
+            <h4>Q: Can I integrate with my existing job system?</h4>
+            <p><strong>A:</strong> Yes! The scripts are designed to work with any job system. Use the exports to check/add/remove items and money.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>VorteX Scripts v4.0</strong> - Professional FiveM Development</p>
+        <p>Documentation Version: 4.0 | Framework: ESX/QB Compatible | Database: MySQL Required</p>
+        <p>For support and updates, ᴀᴍᴇᴇʀ ᴍᴀʜᴅɪ#e60m</p>
+    </div>
+</body>
+</html>
